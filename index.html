@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Langezijds Explorer · Interactive visitor map</title>
+  <meta name="description" content="Interactive visitor map of the Langezijds building (ITC, University of Twente): find your way, watch short videos, and know what to do in an emergency. A student project.">
+  <meta name="theme-color" content="#2b59ff">
+  <meta property="og:title" content="Langezijds Explorer">
+  <meta property="og:description" content="Find your way around Langezijds, home of ITC at the University of Twente.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () { // apply theme before first paint (no flash)
+      var q = new URLSearchParams(location.search), t = q.get("theme");
+      try { t = t || localStorage.getItem("lz-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t === "night" ? "night" : "day";
+      document.documentElement.classList.add("preload");
+      addEventListener("load", function () { setTimeout(function () { document.documentElement.classList.remove("preload"); }, 50); });
+    })();
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="orbi" viewBox="0 0 200 200">
+      <line x1="100" y1="56" x2="100" y2="22" stroke="#2b2d42" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="18" r="10" fill="#ff5d8f" class="orbi-beacon"/>
+      <rect x="54" y="94" width="20" height="10" rx="3" fill="#8d99ae"/>
+      <rect x="126" y="94" width="20" height="10" rx="3" fill="#8d99ae"/>
+      <g class="orbi-wing-l"><rect x="6" y="74" width="52" height="52" rx="8" fill="#3a86ff" stroke="#2b2d42" stroke-width="5"/><path d="M32 74v52M6 100h52" stroke="#a9d6ff" stroke-width="4"/></g>
+      <g class="orbi-wing-r"><rect x="142" y="74" width="52" height="52" rx="8" fill="#3a86ff" stroke="#2b2d42" stroke-width="5"/><path d="M168 74v52M142 100h52" stroke="#a9d6ff" stroke-width="4"/></g>
+      <circle cx="100" cy="102" r="46" fill="#ffd166" stroke="#2b2d42" stroke-width="5"/>
+      <path d="M62 120a46 46 0 0 0 76 0" fill="#f4a261" opacity=".55"/>
+      <ellipse cx="84" cy="96" rx="11" ry="13" fill="#fff" stroke="#2b2d42" stroke-width="3"/>
+      <ellipse cx="116" cy="96" rx="11" ry="13" fill="#fff" stroke="#2b2d42" stroke-width="3"/>
+      <circle cx="86" cy="99" r="6" fill="#2b2d42" class="orbi-eye"/><circle cx="118" cy="99" r="6" fill="#2b2d42" class="orbi-eye"/>
+      <circle cx="88" cy="96" r="2" fill="#fff"/><circle cx="120" cy="96" r="2" fill="#fff"/>
+      <circle cx="72" cy="114" r="6" fill="#ff8fab" opacity=".8"/><circle cx="128" cy="114" r="6" fill="#ff8fab" opacity=".8"/>
+      <path d="M90 118q10 10 20 0" fill="none" stroke="#2b2d42" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Langezijds Explorer">
+      <svg class="brand-orbi" aria-hidden="true"><use href="#orbi"/></svg>
+      <span class="brand-text"><b>Langezijds</b> Explorer<small data-i18n="tagline">ITC · University of Twente</small></span>
+    </a>
+    <div class="top-actions">
+      <div class="seg" role="group" aria-label="Language / Taal">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Day / night">
+        <span class="sun">☀️</span><span class="moon">🌙</span><i></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1 data-i18n-html="heroTitle">Find your way around <span>Langezijds</span></h1>
+        <p data-i18n="heroText"></p>
+        <div class="quick">
+          <span class="chip">🕗 <span data-i18n="quickOpen"></span></span>
+          <span class="chip">🚪 <span data-i18n="quickEntrance"></span></span>
+          <a class="chip chip-danger" href="tel:+31534892222">📞 <span data-i18n="quickEmergency"></span></a>
+        </div>
+      </div>
+      <svg class="hero-orbi" aria-hidden="true"><use href="#orbi"/></svg>
+    </section>
+
+    <section class="explorer" aria-label="Interactive map">
+      <div class="toolbar">
+        <div class="floors" role="tablist">
+          <button type="button" role="tab" class="floor-tab" data-floor="1" aria-selected="true"><b data-i18n="floor1">Floor 1</b><small data-i18n="floor1sub">Ground floor</small></button>
+          <button type="button" role="tab" class="floor-tab" data-floor="2" aria-selected="false"><b data-i18n="floor2">Floor 2</b><small data-i18n="floor2sub">First floor</small></button>
+        </div>
+        <form class="finder" id="finder" autocomplete="off">
+          <input id="finderInput" inputmode="text" data-i18n-ph="findPlaceholder" aria-label="Room number">
+          <button type="submit" data-i18n="find">Find</button>
+        </form>
+        <div class="layers">
+          <label class="toggle"><input type="checkbox" id="layerFac" checked><span>🚻 <span data-i18n="layerFacilities"></span></span></label>
+          <label class="toggle toggle-exit"><input type="checkbox" id="layerExit"><span>🟩 <span data-i18n="layerExits"></span></span></label>
+        </div>
+      </div>
+      <div class="finder-msg" id="finderMsg" aria-live="polite"></div>
+
+      <div class="explorer-body">
+        <ol class="stoplist" id="stopList" aria-label="Stops"></ol>
+
+        <div class="stage" id="stage">
+          <svg id="map" class="lz-map" role="img" aria-label="Map of Langezijds"></svg>
+          <div class="stage-ui">
+            <button type="button" class="tour-btn" id="tourBtn">▶ <span data-i18n="startTour">Start the tour</span></button>
+            <div class="zoom">
+              <button type="button" id="zoomIn" data-i18n-aria="zoomIn">+</button>
+              <button type="button" id="zoomOut" data-i18n-aria="zoomOut">−</button>
+              <button type="button" id="zoomFit" data-i18n-aria="fit">⤢</button>
+            </div>
+            <button type="button" class="legend-btn" id="legendBtn" aria-expanded="false"><span data-i18n="legend">Legend</span></button>
+            <div class="legend" id="legend" hidden></div>
+            <div class="floor-badge" id="floorBadge"></div>
+          </div>
+          <aside class="sheet" id="sheet" aria-live="polite" hidden></aside>
+        </div>
+      </div>
+      <p class="approx" data-i18n="approx"></p>
+    </section>
+
+    <section class="info" id="visit">
+      <h2 data-i18n="visitTitle">Plan your visit</h2>
+      <p class="lead" data-i18n="visitIntro"></p>
+      <div class="cards" id="visitCards"></div>
+    </section>
+
+    <section class="info" id="rules">
+      <h2 data-i18n="rulesTitle">House rules</h2>
+      <p class="lead" data-i18n="rulesIntro"></p>
+      <ul class="rules" id="rulesList"></ul>
+    </section>
+
+    <section class="info emergency" id="emergency">
+      <h2>🚨 <span data-i18n="emergencyTitle">In an emergency</span></h2>
+      <div class="em-grid">
+        <div class="em-numbers" id="emNumbers"></div>
+        <ol class="em-steps" id="emSteps"></ol>
+      </div>
+      <p class="em-note" id="emNote"></p>
+    </section>
+
+    <footer class="info about">
+      <svg class="foot-orbi" aria-hidden="true"><use href="#orbi"/></svg>
+      <h2 data-i18n="aboutTitle">About this guide</h2>
+      <p id="aboutText"></p>
+      <p class="verified"><span data-i18n="verifiedOn">Information checked</span>: <b id="verifiedDate"></b></p>
+      <h3 data-i18n="sourcesTitle">Sources & credits</h3>
+      <ul class="sources" id="sources"></ul>
+    </footer>
+  </main>
+
+  <a class="sos" href="#emergency" id="sosBtn">🚨 <span data-i18n="emergencyBtn">Emergency</span></a>
+
+  <script src="js/geometry.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

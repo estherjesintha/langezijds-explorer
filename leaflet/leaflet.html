@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <title>Langezijds Explorer · Visitor leaflet (A4 tri-fold)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="leaflet.css">
+</head>
+<body class="leaflet">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="orbi" viewBox="0 0 200 200">
+      <line x1="100" y1="56" x2="100" y2="22" stroke="#2b2d42" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="18" r="10" fill="#ff5d8f"/>
+      <rect x="54" y="94" width="20" height="10" rx="3" fill="#8d99ae"/><rect x="126" y="94" width="20" height="10" rx="3" fill="#8d99ae"/>
+      <g><rect x="6" y="74" width="52" height="52" rx="8" fill="#3a86ff" stroke="#2b2d42" stroke-width="5"/><path d="M32 74v52M6 100h52" stroke="#a9d6ff" stroke-width="4"/></g>
+      <g><rect x="142" y="74" width="52" height="52" rx="8" fill="#3a86ff" stroke="#2b2d42" stroke-width="5"/><path d="M168 74v52M142 100h52" stroke="#a9d6ff" stroke-width="4"/></g>
+      <circle cx="100" cy="102" r="46" fill="#ffd166" stroke="#2b2d42" stroke-width="5"/>
+      <path d="M62 120a46 46 0 0 0 76 0" fill="#f4a261" opacity=".55"/>
+      <ellipse cx="84" cy="96" rx="11" ry="13" fill="#fff" stroke="#2b2d42" stroke-width="3"/><ellipse cx="116" cy="96" rx="11" ry="13" fill="#fff" stroke="#2b2d42" stroke-width="3"/>
+      <circle cx="86" cy="99" r="6" fill="#2b2d42"/><circle cx="118" cy="99" r="6" fill="#2b2d42"/>
+      <circle cx="88" cy="96" r="2" fill="#fff"/><circle cx="120" cy="96" r="2" fill="#fff"/>
+      <circle cx="72" cy="114" r="6" fill="#ff8fab" opacity=".8"/><circle cx="128" cy="114" r="6" fill="#ff8fab" opacity=".8"/>
+      <path d="M90 118q10 10 20 0" fill="none" stroke="#2b2d42" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- ================= OUTSIDE (page 1): flap | back | cover ================= -->
+  <section class="sheet-page outside">
+    <!-- inner flap: emergency -->
+    <div class="panel p-emergency">
+      <h2 class="em-h"><span>🚨</span><b data-t="emTitle"></b></h2>
+      <p class="em-save" data-t="emSave"></p>
+      <div class="em-big"><small data-t="emSecurity"></small><b>053 489 2222</b></div>
+      <div class="em-row">
+        <div class="em-small"><small data-t="em112"></small><b>112</b></div>
+        <div class="em-small"><small data-t="emDesk"></small><b>053 489 3846</b></div>
+      </div>
+      <ol class="em-list" id="emList"></ol>
+      <div class="em-assembly"><span class="assembly-icon">
+        <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#12a150"/><g fill="#fff"><circle cx="14" cy="17" r="3.2"/><circle cx="26" cy="17" r="3.2"/><circle cx="20" cy="14" r="3.6"/><path d="M9 29c0-5 3-8 5-8s5 3 5 8zM21 29c0-5 3-8 5-8s5 3 5 8zM14 30c0-6 3-11 6-11s6 5 6 11z"/></g><path d="M5 5l6 6M35 5l-6 6M5 35l6-6M35 35l-6-6" stroke="#fff" stroke-width="3"/></svg>
+      </span><div><b data-t="emAssembly"></b><span data-t="emAssemblySub"></span></div></div>
+    </div>
+
+    <!-- back panel: plan your visit -->
+    <div class="panel p-back">
+      <h2 data-t="visitTitle"></h2>
+      <ul class="facts" id="facts"></ul>
+      <div class="back-foot">
+        <p class="credit" data-t="credit"></p>
+        <p class="checked" data-t="checked"></p>
+      </div>
+    </div>
+
+    <!-- cover -->
+    <div class="panel p-cover">
+      <div class="cover-stars"></div>
+      <div class="cover-top">
+        <span class="cover-kicker" data-t="kicker"></span>
+        <h1><span>Langezijds</span>Explorer</h1>
+        <p class="cover-sub" data-t="coverSub"></p>
+      </div>
+      <svg class="cover-orbi"><use href="#orbi"/></svg>
+      <div class="cover-stickers" id="coverStickers"></div>
+      <div class="cover-qr">
+        <div class="qr-sticker" data-t="scanMe"></div>
+        <img id="qrImg" alt="QR code">
+        <div class="qr-text"><b data-t="qrTitle"></b><span data-t="qrSub"></span><code id="qrUrl"></code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSIDE (page 2): welcome | map spread ================= -->
+  <section class="sheet-page inside">
+    <div class="panel p-welcome">
+      <h2 data-t="welcomeTitle"></h2>
+      <p class="welcome-text" data-t="welcomeText"></p>
+      <h3 data-t="howTitle"></h3>
+      <ol class="how">
+        <li><span>📱</span><p data-t="how1"></p></li>
+        <li><span>👆</span><p data-t="how2"></p></li>
+        <li><span>🎬</span><p data-t="how3"></p></li>
+      </ol>
+      <h3 data-t="roomTitle"></h3>
+      <div class="room-code">
+        <div class="rc-num"><span class="rc-a">LA</span><span class="rc-b">2</span><span class="rc-c">4</span><span class="rc-d">09</span></div>
+        <ul class="rc-key">
+          <li><i class="rc-a"></i><span data-t="rcA"></span></li>
+          <li><i class="rc-b"></i><span data-t="rcB"></span></li>
+          <li><i class="rc-c"></i><span data-t="rcC"></span></li>
+          <li><i class="rc-d"></i><span data-t="rcD"></span></li>
+        </ul>
+      </div>
+      <div class="orbi-box"><svg><use href="#orbi"/></svg><p data-t="orbi"></p></div>
+      <h3 data-t="rulesTitle"></h3>
+      <ul class="mini-rules" id="miniRules"></ul>
+    </div>
+
+    <div class="panel p-map">
+      <div class="map-head">
+        <h2 data-t="mapTitle"></h2>
+        <p data-t="mapSub"></p>
+      </div>
+      <div class="floormap"><span class="floor-tag" data-t="floor1"></span><svg id="lmap1" class="lz-map"></svg></div>
+      <div class="floormap"><span class="floor-tag" data-t="floor2"></span><svg id="lmap2" class="lz-map"></svg></div>
+      <div class="map-foot">
+        <ol class="stops" id="stops"></ol>
+        <ul class="key" id="key"></ul>
+      </div>
+      <p class="map-note" data-t="mapNote"></p>
+    </div>
+  </section>
+
+  <script src="../js/geometry.js"></script>
+  <script src="../js/content.js"></script>
+  <script src="../js/map.js"></script>
+  <script>
+  (function () {
+    const lang = new URLSearchParams(location.search).get("lang") === "nl" ? "nl" : "en";
+    document.documentElement.lang = lang;
+    const SITE = "estherjesintha.github.io/langezijds-explorer";
+    const C = window.LZ_CONTENT, tx = (o) => o[lang] || o.en;
+    const L = {
+      en: {
+        emTitle: "In an emergency", emSave: "Save this number in your phone now:",
+        emSecurity: "Campus Security · always call · 24/7", em112: "Ambulance · Fire · Police", emDesk: "ITC Service Desk",
+        emAssembly: "Assembly point: Waaier", emAssemblySub: "Go to the assembly point in front of the Waaier building and wait for instructions.",
+        visitTitle: "Plan your visit",
+        credit: "Langezijds Explorer is a student project by Team 2 (Bethany, Carolina, Chavi, Elicia, Esther, Francisco) for the course Project Management & Collaboration, University of Twente, for client Bart Krol. Not an official UT publication.",
+        checked: "Information checked December 2026 on utwente.nl. Always follow on-site signs and staff instructions.",
+        kicker: "Visitor guide · ITC · University of Twente",
+        coverSub: "Find your way around the home of ITC, the Faculty of Geo-Information Science and Earth Observation.",
+        scanMe: "Scan me!", qrTitle: "Interactive map + videos", qrSub: "9 stops, filmed by students. English & Nederlands.",
+        welcomeTitle: "Welcome to Langezijds!",
+        welcomeText: "Langezijds is home to ITC and is used by students, staff and visitors from all over the world. This leaflet and its online map help you find your way on your first visit.",
+        howTitle: "How it works", how1: "<b>Scan the QR code</b> on the front with your phone camera.",
+        how2: "<b>Tap a number</b> on the map, or press <i>Start the tour</i>.", how3: "<b>Watch a short video</b> of each spot, made by students.",
+        roomTitle: "Room numbers, decoded", rcA: "Langezijds", rcB: "Floor 2", rcC: "Area 24xx", rcD: "Room",
+        rulesTitle: "House rules",
+        mapTitle: "Your map of Langezijds", mapSub: "Follow the pink route from the main entrance. Floor 1 is the ground floor.",
+        floor1: "Floor 1 · Ground floor", floor2: "Floor 2 · First floor",
+        mapNote: "Simplified map, not to scale. In an emergency, always follow the green exit signs.",
+        orbi: "<b>Hi, I'm Orbi!</b> ITC scientists use satellites like me to map the Earth from space. Find me on the website and take the tour with me."
+      },
+      nl: {
+        emTitle: "Bij een noodgeval", emSave: "Sla dit nummer nu op in je telefoon:",
+        emSecurity: "Campus Security · altijd bellen · 24/7", em112: "Ambulance · Brandweer · Politie", emDesk: "ITC Servicedesk",
+        emAssembly: "Verzamelpunt: Waaier", emAssemblySub: "Ga naar het verzamelpunt voor de Waaier en wacht op instructies.",
+        visitTitle: "Je bezoek plannen",
+        credit: "Langezijds Explorer is een studentenproject van Team 2 (Bethany, Carolina, Chavi, Elicia, Esther, Francisco) voor het vak Project Management & Collaboration, Universiteit Twente, voor opdrachtgever Bart Krol. Geen officiële UT-publicatie.",
+        checked: "Informatie gecontroleerd in december 2026 op utwente.nl. Volg altijd de borden en de aanwijzingen van medewerkers.",
+        kicker: "Bezoekersgids · ITC · Universiteit Twente",
+        coverSub: "Vind je weg in het thuis van ITC, de faculteit Geo-Information Science and Earth Observation.",
+        scanMe: "Scan mij!", qrTitle: "Interactieve kaart + video's", qrSub: "9 stops, gefilmd door studenten. Nederlands & English.",
+        welcomeTitle: "Welkom in Langezijds!",
+        welcomeText: "Langezijds is het thuis van ITC en wordt gebruikt door studenten, medewerkers en bezoekers van over de hele wereld. Deze folder en de online kaart helpen je bij je eerste bezoek de weg te vinden.",
+        howTitle: "Zo werkt het", how1: "<b>Scan de QR-code</b> op de voorkant met de camera van je telefoon.",
+        how2: "<b>Tik op een nummer</b> op de kaart, of druk op <i>Start de rondleiding</i>.", how3: "<b>Bekijk een korte video</b> van elke plek, gemaakt door studenten.",
+        roomTitle: "Ruimtenummers ontcijferd", rcA: "Langezijds", rcB: "Vloer 2", rcC: "Gebied 24xx", rcD: "Ruimte",
+        rulesTitle: "Huisregels",
+        mapTitle: "Jouw kaart van Langezijds", mapSub: "Volg de roze route vanaf de hoofdingang. Vloer 1 is de begane grond.",
+        floor1: "Vloer 1 · Begane grond", floor2: "Vloer 2 · Eerste verdieping",
+        mapNote: "Vereenvoudigde kaart, niet op schaal. Volg bij een noodgeval altijd de groene nooduitgangsborden.",
+        orbi: "<b>Hoi, ik ben Orbi!</b> Wetenschappers van ITC gebruiken satellieten zoals ik om de aarde vanuit de ruimte in kaart te brengen. Zoek me op de website en loop de rondleiding met mij."
+      }
+    }[lang];
+
+    document.querySelectorAll("[data-t]").forEach((n) => (n.innerHTML = L[n.dataset.t]));
+    document.getElementById("qrImg").src = `../assets/qr-${lang}.svg`;
+    document.getElementById("qrUrl").innerHTML = SITE.replace("/", "/<wbr>");
+
+    document.getElementById("coverStickers").innerHTML = C.stops.map((s) => `<span style="--pin:${s.color}"><i>${s.n}</i>${s.emoji}</span>`).join("");
+    document.getElementById("emList").innerHTML = C.emergency.steps.map((s) => `<li><span>${s.icon}</span><p>${tx(s)}</p></li>`).join("");
+
+    const pick = (i) => C.visit[i];
+    const facts = [0, 1, 2, 3, 4, 5].map(pick);
+    document.getElementById("facts").innerHTML = facts.map((v) => `<li><span>${v.icon}</span><div><b>${tx(v.title)}</b><p>${tx(v.body).replace(/<a [^>]*>([^<]*)<\/a>/g, "$1")}</p></div></li>`).join("");
+
+    const ruleIdx = [0, 1, 2, 4, 5, 6];
+    document.getElementById("miniRules").innerHTML = ruleIdx.map((i) => `<li><span>${C.rules[i].icon}</span><p>${tx(C.rules[i])}</p></li>`).join("");
+
+    document.getElementById("stops").innerHTML = C.stops.map((s) => `<li style="--pin:${s.color}"><i>${s.n}</i><span>${s.emoji} ${tx(s.title)}</span></li>`).join("");
+    document.getElementById("key").innerHTML = C.legend.map((l) => `<li><i class="sw ${l.cls}"></i>${tx(l)}</li>`).join("") +
+      `<li><i class="sw-icon wc">WC</i>${lang === "nl" ? "Toilet" : "Toilet"}</li><li><i class="sw-icon lift">⇅</i>Lift</li>`;
+
+    [1, 2].forEach((f) => {
+      const svg = document.getElementById("lmap" + f);
+      const m = LZMap.createMap(svg, { interactive: false, floor: f, lang, portrait: false });
+      m.setPinScale(1.15);
+      svg.setAttribute("viewBox", "-330 -250 5030 1740");
+      svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    });
+  })();
+  </script>
+</body>
+</html>
